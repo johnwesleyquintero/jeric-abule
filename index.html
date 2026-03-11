@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeric D. Abule - CV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            background: #1a252f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #667eea;
+        }
+
+        .header-info h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .header-info p {
+            font-size: 14px;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            min-height: 800px;
+        }
+
+        .sidebar {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+
+        .sidebar-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .contact-item {
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .contact-label {
+            font-weight: 600;
+            color: #3498db;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .skill-item {
+            margin-bottom: 12px;
+            padding-left: 15px;
+            position: relative;
+            font-size: 14px;
+        }
+
+        .skill-item:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+        }
+
+        .education-item, .cert-item {
+            margin-bottom: 20px;
+        }
+
+        .education-title, .cert-title {
+            font-weight: 700;
+            color: #3498db;
+            margin-bottom: 5px;
+        }
+
+        .education-school, .cert-name {
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .education-year {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .experience-item {
+            margin-bottom: 25px;
+        }
+
+        .exp-title {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .exp-company {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 3px;
+        }
+
+        .exp-location {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 3px;
+        }
+
+        .exp-period {
+            font-size: 14px;
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .detail-value {
+            color: #555;
+        }
+
+        .references-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .reference-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+
+        .ref-name {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .ref-position {
+            font-size: 13px;
+            color: #667eea;
+            margin-bottom: 3px;
+        }
+
+        .ref-company {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 3px;
+        }
+
+        .ref-contact {
+            font-size: 13px;
+            color: #3498db;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .print-btn {
+                display: none;
+            }
+            
+            .container {
+                margin: 0;
+                box-shadow: none;
+            }
+            
+            .header {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .sidebar {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .references-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn" onclick="window.print()">🖨️ Print CV</button>
+    
+    <div class="container">
+        <div class="header">
+            <div class="profile-img">👤</div>
+            <div class="header-info">
+                <h1>JERIC D. ABULE</h1>
+                <p>Highly competent analytical and skilled in food preparation. Knowledgeable in safety procedures and detail oriented. Trustworthy, versatile and can work under and thrive in highly challenging work environment.</p>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Contact</div>
+                    <div class="contact-item">
+                        <span class="contact-label">Phone</span>
+                        +63 907 133 3674
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Email</span>
+                        jericabule.cook@gmail.com
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Address</span>
+                        Pvk. 9, Antherium St., Merville Subdivision Magdum, Tagum City, Davao del Norte
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Skills</div>
+                    <div class="skill-item">Food preparation, cooking and food presentation skills</div>
+                    <div class="skill-item">Knowledge of budgeting, stock management, and how to price and set up a menu</div>
+                    <div class="skill-item">Understanding of hygiene and health and safety regulations</div>
+                    <div class="skill-item">Knowledge of new developments in food nutrition, food technology and cooking method</div>
+                    <div class="skill-item">Butchering, Debonning and meat cutting</div>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Education</div>
+                    <div class="education-item">
+                        <div class="education-title">Secondary</div>
+                        <div class="education-school">Tagum City National High School</div>
+                        <div class="education-school">Mangga, Visayan Village, Tagum City</div>
+                        <div class="education-year">S.Y. 2010 - 2011</div>
+                    </div>
+                    <div class="education-item">
+                        <div class="education-title">Primary</div>
+                        <div class="education-school">Mangga Elementary School</div>
+                        <div class="education-school">Mangga, Visayan Village, Tagum City</div>
+                        <div class="education-year">S.Y. 2005 - 2006</div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Certificate</div>
+                    <div class="cert-item">
+                        <div class="cert-name">Debonning and meat - cutting training</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="section">
+                    <div class="section-title">Experience</div>
+                    
+                    <div class="experience-item">
+                        <div class="exp-title">HEAD CHEF</div>
+                        <div class="exp-company">Shine Boutique Hotel</div>
+                        <div class="exp-location">Tagum City</div>
+                        <div class="exp-period">August 2024 to Present</div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="exp-title">HEAD CHEF/ CONSULTANT</div>
+                        <div class="exp-company">Sky Deck Garden Cafe and Restaurant</div>
+                        <div class="exp-location">Panabo City</div>
+                        <div class="exp-period">April 2024 to August 2024</div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="exp-title">HEAD CHEF</div>
+                        <div class="exp-company">Edilbertos Hotel and Restaurant</div>
+                        <div class="exp-location">Barabad Compound, Apokon Road, Tagum City</div>
+                        <div class="exp-period">January 2018 to February 2024</div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="exp-title">CHEF</div>
+                        <div class="exp-company">TOMODACHI JAPANESE RESTAURANT</div>
+                        <div class="exp-location">Davao City</div>
+                        <div class="exp-period">September 2016 - November 2017</div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="exp-title">KITCHEN STAFF</div>
+                        <div class="exp-company">Big 8 Corporate Hotel</div>
+                        <div class="exp-location">National Highway, Visayan Village, Tagum City</div>
+                        <div class="exp-period">January 2014 - December 2014</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">Personal Details</div>
+                    <div class="details-grid">
+                        <div class="detail-label">Date of Birth</div>
+                        <div class="detail-value">November 26, 1992</div>
+                        
+                        <div class="detail-label">Place of Birth</div>
+                        <div class="detail-value">Davao City, Philippines</div>
+                        
+                        <div class="detail-label">Sex</div>
+                        <div class="detail-value">Male</div>
+                        
+                        <div class="detail-label">Civil Status</div>
+                        <div class="detail-value">Married</div>
+                        
+                        <div class="detail-label">Citizenship</div>
+                        <div class="detail-value">Filipino</div>
+                        
+                        <div class="detail-label">Religion</div>
+                        <div class="detail-value">Roman Catholic</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">Character Reference</div>
+                    <div class="references-grid">
+                        <div class="reference-item">
+                            <div class="ref-name">Gwynneth Teresa Tiu</div>
+                            <div class="ref-position">Proprietor</div>
+                            <div class="ref-company">Edilberto's Hometel</div>
+                            <div class="ref-company">Tagum City</div>
+                            <div class="ref-contact">+639176323683</div>
+                        </div>
+
+                        <div class="reference-item">
+                            <div class="ref-name">April Comamao</div>
+                            <div class="ref-position">Proprietor</div>
+                            <div class="ref-company">Shine Boutique Hotel</div>
+                            <div class="ref-contact">+639058495011</div>
+                        </div>
+
+                        <div class="reference-item">
+                            <div class="ref-name">Harold James Acosta</div>
+                            <div class="ref-position">Assistant Chef</div>
+                            <div class="ref-company">Alfresco Dining</div>
+                            <div class="ref-company">Tagum City</div>
+                            <div class="ref-contact">+639454124382</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Print button functionality
+        function printCV() {
+            window.print();
+        }
+
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
